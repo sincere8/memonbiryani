@@ -1,0 +1,177 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Chicken Biryani Order Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fafafa;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 30px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 6px 16px rgba(0,0,0,.1);
+        }
+
+        h1 {
+            text-align: center;
+            margin: 0 0 12px;
+            color: #d35400
+        }
+
+        p {
+            text-align: center;
+            color: #555
+        }
+
+        label {
+            display: block;
+            margin: 12px 0 6px;
+            font-weight: bold
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        button {
+            display: block;
+            margin: 20px auto 0;
+            background: #25D366;
+            color: #fff;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+            button:hover {
+                background: #1da851
+            }
+
+        .price-box {
+            background: #fff3e6;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 15px 0;
+            font-size: 18px;
+            color: #d35400;
+            font-weight: bold;
+        }
+
+        .hero {
+            text-align: center;
+        }
+
+            .hero img {
+                width: 100%;
+                border-radius: 12px;
+                margin-bottom: 15px;
+            }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Biryani_of_Lahore.jpg" alt="Chicken Biryani" />
+        </div>
+        <h1>Chicken Biryani Order</h1>
+        <p>Delivery areas: <strong>Clifton</strong>, <strong>Defence</strong>, <strong>Shahrah-e-Faisal</strong></p>
+        <div class="price-box">Price: Rs 300 per plate</div>
+
+        <form id="orderForm" onsubmit="sendWhatsApp();return false;">
+            <label for="custName">Full Name</label>
+            <input id="custName" type="text" required placeholder="Enter your name" />
+
+            <label for="custPhone">Phone Number</label>
+            <input id="custPhone" type="tel" required placeholder="03XX-XXXXXXX" />
+
+            <label for="area">Delivery Area</label>
+            <select id="area" required>
+                <option value="">-- Select Area --</option>
+                <option value="Clifton">Clifton</option>
+                <option value="Defence">Defence</option>
+                <option value="Shahrah-e-Faisal">Shahrah-e-Faisal</option>
+            </select>
+
+            <label for="address">Full Address</label>
+            <textarea id="address" rows="2" required placeholder="House #, Street, Block..."></textarea>
+
+            <label for="qty">Quantity (plates)</label>
+            <select id="qty" required onchange="updateTotal()">
+                <option value="1">1 Plate</option>
+                <option value="2">2 Plates</option>
+                <option value="3">3 Plates</option>
+                <option value="4">4 Plates</option>
+                <option value="5">5 Plates</option>
+                <option value="10">10 Plates</option>
+            </select>
+
+            <div class="price-box" id="totalBox">Total: Rs 300</div>
+
+            <button type="submit">Order via WhatsApp</button>
+        </form>
+    </div>
+
+    <script>
+    const PRICE = 300;
+
+    function updateTotal(){
+      const qty = parseInt(document.getElementById("qty").value) || 1;
+      document.getElementById("totalBox").innerText = "Total: Rs " + (qty * PRICE);
+    }
+
+    function getOrderDetails(){
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const area = document.getElementById("area").value;
+      const address = document.getElementById("address").value.trim();
+      const qty = parseInt(document.getElementById("qty").value) || 1;
+      const total = qty * PRICE;
+
+      return {name,phone,area,address,qty,total};
+    }
+
+    function sendWhatsApp(){
+      const o = getOrderDetails();
+      if(!o.name || !o.phone || !o.area || !o.address){
+        alert("Please fill all fields!");
+        return;
+      }
+      const text = `🍴 Chicken Biryani Order 🍴
+
+Name: ${o.name}
+Phone: ${o.phone}
+Area: ${o.area}
+Address: ${o.address}
+
+Quantity: ${o.qty} plate(s)
+Total: Rs ${o.total}
+
+✅ Please confirm delivery.`;
+      const phoneNumber = "923082785247"; // WhatsApp format: 92 + number
+      const url = "https://wa.me/" + phoneNumber + "?text=" + encodeURIComponent(text);
+      window.open(url,"_blank");
+    }
+
+    // Initialize total
+    updateTotal();
+    </script>
+</body>
+</html>
